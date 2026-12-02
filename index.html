@@ -1,0 +1,334 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deportes Escolares</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        background-color: #f5f5f5;
+        color: #333;
+        padding: 16px;
+    }
+
+    .container {
+        max-width: 700px;
+        margin: auto;
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .header h1 {
+        color: #c0392b;
+        margin-bottom: 8px;
+    }
+
+    .header p {
+        color: #666;
+    }
+
+    .card {
+        background: white;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 18px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .card h2 {
+        margin-bottom: 12px;
+        color: #2c3e50;
+    }
+
+    .button {
+        display: block;
+        width: 100%;
+        text-align: center;
+        text-decoration: none;
+        padding: 14px;
+        margin-top: 10px;
+        border-radius: 8px;
+        color: white;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+
+    .button:hover {
+        filter: brightness(0.95);
+    }
+
+    .calendar {
+        background-color: #3498db;
+    }
+
+    .results {
+        background-color: #27ae60;
+    }
+
+    .classification {
+        background-color: #9b59b6;
+    }
+
+    .general {
+        background-color: #e67e22;
+    }
+
+    .footer {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 0.9em;
+        color: #777;
+    }
+
+	.info {
+		background: #eef4ff;
+		border-left: 4px solid #3498db;
+		padding: 10px;
+		margin-bottom: 15px;
+		border-radius: 4px;
+	}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+
+
+    <div class="header">
+        <h1>Deportes Escolares</h1>
+        <p>Accesos rápidos a calendarios, resultados y clasificación</p>
+    </div>
+
+
+<div class="card">
+
+ <h2> Voleibol</h2>
+
+ <div class="info">
+  <strong>Equipo:</strong> SAGRADOS CORAZONES<br>
+  <strong>Categoría:</strong> Infantil Femenino<br>
+  <strong>Grupo:</strong> 8
+ </div>
+
+ <div class="info">
+  <strong>Selección:</strong><br>
+  VOLEIBOL  INFANTIL FEMENINO  Grupo 8
+ </div>
+ <div id="voley-datos" class="info">
+ Cargando información...
+</div>
+
+ <a class="button calendar"
+ href="https://juegosdeportivos.ecmadrid.org/Calendarios/CalendarioTemporada"
+ target="_blank">
+ Calendario
+ </a>
+
+ <a class="button results"
+ href="https://juegosdeportivos.ecmadrid.org/Resultados/ResultadosTemporada"
+ target="_blank">
+ Resultados
+ </a>
+
+ <a class="button classification"
+ href="https://juegosdeportivos.ecmadrid.org/Clasificacion/ClasificacionTemporada"
+ target="_blank">
+ Clasificación
+ </a>
+
+</div>
+
+<div class="card">
+
+ <h2> Fútbol Sala</h2>
+
+ <div class="info">
+  <strong>Equipo:</strong> SAGRADOS CORAZONES<br>
+  <strong>Categoría:</strong> Juvenil Masculino<br>
+  <strong>Grupo:</strong> 2
+ </div>
+
+ <div class="info">
+  <strong>Selección:</strong><br>
+  FÚTBOL SALA JUVENIL MASCULINO  Grupo 2
+ </div>
+ <div id="futbol-datos" class="info">
+ Cargando información...
+</div>
+
+ <a class="button calendar"
+ href="https://juegosdeportivos.ecmadrid.org/Calendarios/CalendarioTemporada"
+ target="_blank">
+ Calendario
+ </a>
+
+ <a class="button results"
+ href="https://juegosdeportivos.ecmadrid.org/Resultados/ResultadosTemporada"
+ target="_blank">
+ Resultados
+ </a>
+
+ <a class="button classification"
+ href="https://juegosdeportivos.ecmadrid.org/Clasificacion/ClasificacionTemporada"
+ target="_blank">
+ Clasificación
+ </a>
+
+</div>
+
+	
+	</div>
+	
+
+    <div class="footer">
+        Juegos Deportivos Escuelas Católicas Madrid
+    </div>
+
+</div>
+
+<!--
+VOLEIBOL
+
+Equipo:
+SAGRADOS CORAZONES
+
+IdDeporte=3
+IdCompeticion=121
+IdCategoria=406
+IdGrupo=229
+
+FÚTBOL SALA
+
+Equipo:
+SAGRADOS CORAZONES
+
+IdDeporte=2
+IdCompeticion=117
+IdCategoria=324
+IdGrupo=199
+
+Función preparada para cuando se resuelva CORS:
+
+function buscarPartidoEquipo(jornada, equipo) {
+
+    if (!jornada || !jornada.Enfrentamientos)
+        return null;
+
+    return jornada.Enfrentamientos.find(partido =>
+
+        (partido.EquipoLocal || "")
+            .toUpperCase()
+            .includes(equipo.toUpperCase())
+
+        ||
+
+        (partido.EquipoVisitante || "")
+            .toUpperCase()
+            .includes(equipo.toUpperCase())
+    );
+}
+
+-->
+<script>
+
+async function cargarEquipo(
+    url,
+    equipo,
+    destinoId)
+{
+    try {
+
+        const response =
+            await fetch(url);
+
+        const texto =
+            await response.text();
+
+        const datos =
+            JSON.parse(JSON.parse(texto));
+
+        const actual =
+            datos.jornada.Enfrentamientos.find(p =>
+
+                (p.EquipoLocal || "")
+                    .toUpperCase()
+                    .includes(equipo.toUpperCase())
+
+                ||
+
+                (p.EquipoVisitante || "")
+                    .toUpperCase()
+                    .includes(equipo.toUpperCase())
+            );
+
+        const siguiente =
+            datos.next.Enfrentamientos.find(p =>
+
+                (p.EquipoLocal || "")
+                    .toUpperCase()
+                    .includes(equipo.toUpperCase())
+
+                ||
+
+                (p.EquipoVisitante || "")
+                    .toUpperCase()
+                    .includes(equipo.toUpperCase())
+            );
+
+        const destino =
+            document.getElementById(destinoId);
+
+        destino.innerHTML = `
+            <strong>Jornada actual</strong><br>
+            ${actual
+                ? actual.EquipoLocal + ' vs ' + actual.EquipoVisitante
+                : 'No encontrado'
+            }
+            <br><br>
+
+            <strong>Próximo partido</strong><br>
+            ${siguiente
+                ? siguiente.EquipoLocal + ' vs ' + siguiente.EquipoVisitante
+                : 'No encontrado'
+            }
+        `;
+
+    }
+    catch(error) {
+
+        console.error(error);
+
+        document.getElementById(destinoId)
+            .innerHTML =
+            'Error cargando datos.';
+    }
+}
+
+cargarEquipo(
+    'https://juegosdeportivos.ecmadrid.org/Calendarios/ObtenerDatosJornadaGrupo?IdDeporte=3&IdCompeticion=121&IdCategoria=406&IdGrupo=229&IdJornada=0&IdEquipo=0',
+    'SAGRADOS CORAZONES',
+    'voley-datos'
+);
+
+cargarEquipo(
+    'https://juegosdeportivos.ecmadrid.org/Calendarios/ObtenerDatosJornadaGrupo?IdDeporte=2&IdCompeticion=117&IdCategoria=324&IdGrupo=199&IdJornada=0&IdEquipo=0',
+    'SAGRADOS CORAZONES',
+    'futbol-datos'
+);
+
+</script>
+
+</body>
+</html>
